@@ -19,7 +19,7 @@ The patches are for fandangos' Kodi Blu-ray Menu Edition for Android
 | `./0001-*.patch`, `./0002-*.patch` | release `android-bluray-menu-2026-v4` (Kodi 22 Beta 1) - **tested** on a Fire TV Cube 3 |
 | `current-branch/` | branch `android-bluray-disc-menus` as of commit `a1cade7` (Nov 2026) - same changes, rebased, built by nobody yet |
 
-They have also been offered to fandangos as pull requests; if they are merged, a current release
+They have also been offered to fandangos as pull requests ([#25](https://github.com/fandangos/Kodi-HDR-Edition/pull/25) Dolby Vision, [#26](https://github.com/fandangos/Kodi-HDR-Edition/pull/26) menu state / frame clock); if they are merged, a current release
 of his build already contains them and you need nothing from here.
 
 How to apply and build: [../docs/kodi-build.md](../docs/kodi-build.md). What they change:
