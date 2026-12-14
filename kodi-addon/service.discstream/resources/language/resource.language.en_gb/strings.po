@@ -26,10 +26,6 @@ msgctxt "#30004"
 msgid "Ask"
 msgstr ""
 
-msgctxt "#30005"
-msgid "Play right away"
-msgstr ""
-
 msgctxt "#30006"
 msgid "Only show a notification"
 msgstr ""
@@ -44,14 +40,6 @@ msgstr ""
 
 msgctxt "#30009"
 msgid "Choice closes after (seconds, 0 = never)"
-msgstr ""
-
-msgctxt "#30010"
-msgid "Disc menu: give up and play the main movie after (seconds)"
-msgstr ""
-
-msgctxt "#30011"
-msgid "BD-J menus start a Java VM first, which can take a while."
 msgstr ""
 
 msgctxt "#30100"
@@ -88,4 +76,20 @@ msgstr ""
 
 msgctxt "#30108"
 msgid "Eject disc"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Disc menu: play the main movie instead after (seconds, 0 = off)"
+msgstr ""
+
+msgctxt "#30011"
+msgid "If the disc menu has not started by then, the main movie is played. BD-J menus start a Java VM first, which can take a while."
+msgstr ""
+
+msgctxt "#30012"
+msgid "Always play the disc menu"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Always play the main movie"
 msgstr ""

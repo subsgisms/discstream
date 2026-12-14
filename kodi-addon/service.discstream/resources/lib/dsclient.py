@@ -116,10 +116,10 @@ def play(disc, path):
     _stop_others()
     log("play %s" % path)
     xbmc.Player().play(path)
-    if not path.endswith("index.bdmv") or not disc.get("main_path"):
-        return
+    limit = ADDON.getSettingInt("menu_fallback")
+    if not path.endswith("index.bdmv") or not disc.get("main_path") or limit <= 0:
+        return                                  # 0 = no fallback: leave the disc menu alone
     mon = xbmc.Monitor()
-    limit = ADDON.getSettingInt("menu_fallback") or 60
     seen = gone = 0
     for sec in range(limit):
         if mon.waitForAbort(1):

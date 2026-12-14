@@ -26,10 +26,6 @@ msgctxt "#30004"
 msgid "Ask"
 msgstr "Fragen"
 
-msgctxt "#30005"
-msgid "Play right away"
-msgstr "Sofort abspielen"
-
 msgctxt "#30006"
 msgid "Only show a notification"
 msgstr "Nur Benachrichtigung zeigen"
@@ -45,14 +41,6 @@ msgstr "Nur mit einem Kodi-Build mit Blu-ray-Menüs inkl. BD-J (Java). Normales 
 msgctxt "#30009"
 msgid "Choice closes after (seconds, 0 = never)"
 msgstr "Auswahl schließt nach (Sekunden, 0 = nie)"
-
-msgctxt "#30010"
-msgid "Disc menu: give up and play the main movie after (seconds)"
-msgstr "Disc-Menü: nach (Sekunden) aufgeben und Hauptfilm spielen"
-
-msgctxt "#30011"
-msgid "BD-J menus start a Java VM first, which can take a while."
-msgstr "BD-J-Menüs starten zuerst eine Java-VM, das kann dauern."
 
 msgctxt "#30100"
 msgid "Play with disc menu"
@@ -89,3 +77,19 @@ msgstr "Disc-Fehler"
 msgctxt "#30108"
 msgid "Eject disc"
 msgstr "Disc auswerfen"
+
+msgctxt "#30010"
+msgid "Disc menu: play the main movie instead after (seconds, 0 = off)"
+msgstr "Disc-Menü: stattdessen Hauptfilm spielen nach (Sekunden, 0 = aus)"
+
+msgctxt "#30011"
+msgid "If the disc menu has not started by then, the main movie is played. BD-J menus start a Java VM first, which can take a while."
+msgstr "Ist das Disc-Menü bis dahin nicht gestartet, wird der Hauptfilm gespielt. BD-J-Menüs starten zuerst eine Java-VM, das kann dauern."
+
+msgctxt "#30012"
+msgid "Always play the disc menu"
+msgstr "Immer Disc-Menü abspielen"
+
+msgctxt "#30013"
+msgid "Always play the main movie"
+msgstr "Immer Hauptfilm abspielen"

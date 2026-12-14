@@ -45,12 +45,13 @@ class Service(xbmc.Monitor):
             return
         self.mark(key)
         mode = int(ds.ADDON.getSetting("on_insert") or 0)
-        if mode == 2:
+        if mode == 3:
             xbmcgui.Dialog().notification(ds.tr(30103), ds.heading(disc), xbmcgui.NOTIFICATION_INFO, 6000)
             return
-        if mode == 1:
-            opts = ds.choices(disc)
-            path = opts[0][1] if opts else None
+        if mode == 1:                                   # always the disc menu
+            path = disc["menu_path"]
+        elif mode == 2:                                 # always the main movie
+            path = disc.get("main_path") or disc["menu_path"]
         else:
             path = ds.ask(disc)
         if path:

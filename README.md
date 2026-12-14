@@ -79,8 +79,14 @@ All settings are environment variables in `.env`:
 | `DS_DRIVE_MIN_X` | 2 | Lowest speed the drive accepts (LG BU40N ignores less than 2x) |
 | `DS_CACHE_MAX_GB` | 150 | Oldest discs are removed from the cache above this |
 
-Kodi add-on: what happens on insert (ask / play right away / only notify), menu support, how long
-the question stays open, how long a disc menu may take before the main movie is played instead.
+Kodi add-on settings:
+
+| Setting | Default | |
+|---|---|---|
+| When a disc is inserted | Ask | *Ask* / *Always play the disc menu* / *Always play the main movie* / *Only show a notification* |
+| This Kodi can show Blu-ray menus | off | offers the disc menu in the question |
+| Choice closes after | 10 s | then the first entry is played (0 = the question stays open) |
+| Disc menu: play the main movie instead after | 30 s | if the menu has not started by then (0 = off) |
 
 Handy for a keymap: `RunScript(service.discstream,eject)`, `RunScript(service.discstream,play)`,
 `RunScript(service.discstream,info)` (buffer and bitrates). An example keymap is in

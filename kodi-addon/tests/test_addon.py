@@ -19,7 +19,7 @@ SERVER = os.path.join(HERE, "..", "..", "server")
 
 class FakeKodi:
     def __init__(self, tmp):
-        self.settings = {"server": "", "on_insert": "0", "menus": True, "ask_seconds": 10, "menu_fallback": 60}
+        self.settings = {"server": "", "on_insert": "0", "menus": True, "ask_seconds": 10, "menu_fallback": 30}
         self.played, self.notes, self.select_answer, self.playing = [], [], 0, ""
         self.tmp = tmp
 
@@ -137,9 +137,36 @@ def test_insert_asks_and_plays_menu(setup):
 def test_main_movie_only_without_menu_support(setup):
     svc, k, ds, srvmod = setup
     k.settings["menus"] = False
-    k.settings["on_insert"] = "1"
+    k.settings["on_insert"] = "2"                      # always the main movie, no question
     srvmod.Service().on_status(ds.api("/api/status"))
     assert k.played == ["smb://10.0.0.5/live/disc-abc/BDMV/PLAYLIST/00004.mpls"]
+    assert not hasattr(k, "labels")
+
+
+def test_always_menu_without_question(setup):
+    svc, k, ds, srvmod = setup
+    k.settings["on_insert"] = "1"
+    k.settings["menu_fallback"] = 0                    # fallback off: menu stays even if it fails
+    srvmod.Service().on_status(ds.api("/api/status"))
+    assert k.played == ["smb://10.0.0.5/live/disc-abc/BDMV/index.bdmv"]
+    assert not hasattr(k, "labels")
+
+
+def test_menu_fallback_to_main_movie(setup):
+    svc, k, ds, srvmod = setup
+    k.settings["on_insert"] = "1"
+    import xbmc
+    orig_play = xbmc.Player.play
+
+    def failing_play(self, p):                         # the disc menu dies right away
+        orig_play(self, p)
+        if p.endswith("index.bdmv"):
+            k.playing = ""
+    xbmc.Player.play = failing_play
+    ds.video_player = lambda: None
+    srvmod.Service().on_status(ds.api("/api/status"))
+    assert k.played == ["smb://10.0.0.5/live/disc-abc/BDMV/index.bdmv",
+                        "smb://10.0.0.5/live/disc-abc/BDMV/PLAYLIST/00004.mpls"]
 
 
 def test_heartbeat_releases_menu_hold(setup):

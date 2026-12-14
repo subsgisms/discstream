@@ -81,8 +81,8 @@ For Dolby Vision and BD-J menus on a Fire TV: [dolby-vision.md](dolby-vision.md)
 
 - **Kodi: "Couldn't connect to network server"**: Samba share not reachable. Can the TV box ping
   `DS_IP`? Is SMB2 or newer enabled in Kodi (*Settings → Services → SMB client*)?
-- **Disc menu does not start, main movie plays after a minute**: your Kodi cannot show this menu
-  (BD-J). Untick "This Kodi can show Blu-ray menus" to go straight to the main movie.
+- **Disc menu does not start, main movie plays after 30 s**: your Kodi cannot show this menu
+  (BD-J). Untick "This Kodi can show Blu-ray menus", or set "When a disc is inserted" to "Always play the main movie".
 - **Short stutters in quiet mode**: raise `DS_SPEED_QUIET_X` to 3 or set `DS_QUIET=0`.
 - **Drive does not slow down**: some drives ignore SET STREAMING. Harmless, just louder.
 - **`decryption failed`**: MakeMKV key expired (beta keys expire, a restart fetches a new one), or

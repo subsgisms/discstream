@@ -14,8 +14,9 @@
           <constraints>
             <options>
               <option label="30004">0</option>
-              <option label="30005">1</option>
-              <option label="30006">2</option>
+              <option label="30012">1</option>
+              <option label="30013">2</option>
+              <option label="30006">3</option>
             </options>
           </constraints>
           <control type="list" format="string"/>
@@ -33,8 +34,8 @@
         </setting>
         <setting id="menu_fallback" type="integer" label="30010" help="30011">
           <level>1</level>
-          <default>60</default>
-          <constraints><minimum>15</minimum><step>5</step><maximum>180</maximum></constraints>
+          <default>30</default>
+          <constraints><minimum>0</minimum><step>5</step><maximum>180</maximum></constraints>
           <control type="slider" format="integer"/>
         </setting>
       </group>
