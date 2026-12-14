@@ -122,8 +122,11 @@ disc menu starts up, the reader pauses, so the drive does not seek back and fort
 
 ## Status
 
-Early, but in daily use: tested with one drive (LG BU40N), a TrueNAS SCALE NAS and a Fire TV Cube 3
-over Ethernet. One drive per container. Reports and pull requests are welcome.
+First public release (0.1.0). The reading engine, buffer and speed control come from a setup in
+daily use (LG BU40N, TrueNAS SCALE, Fire TV Cube 3 over Ethernet, UHD discs with BD-J menus and
+Dolby Vision). This packaged, generic version is new: it has automated tests and a verified image
+build, but has not yet run on many systems. One drive per container. Reports and pull requests are
+welcome.
 
 ## Legal
 
