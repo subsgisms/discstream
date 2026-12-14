@@ -1,9 +1,21 @@
 # discstream
 
-**Play UHD Blu-rays live from a drive in your NAS in Kodi.**
+**Play UHD Blu-rays live from a drive in your NAS in Kodi.** Network Blu-ray / 4K UHD Blu-ray
+playback from a USB or SATA optical drive on a NAS or home server (Docker) to Kodi on a Fire TV,
+Android TV, Nvidia Shield, CoreELEC or PC, with disc menus (BD-J) and Dolby Vision.
 
 Put a disc into the optical drive attached to your NAS. A moment later Kodi on your TV box asks
 *"Play with disc menu / Play main movie"*, and the film starts. Nothing has to be ripped first.
+
+*If you searched for one of these, this is it:* stream a Blu-ray from a network drive · play a
+UHD disc on Fire TV / Android TV without a Blu-ray player · Kodi play disc from NAS optical drive ·
+replacement for MakeMKV's removed streaming server (UPnP) · watch while ripping · decrypted
+network mount of a Blu-ray drive · Blu-ray menus (BD-J) in Kodi on Android · Dolby Vision
+profile 7 on Fire TV Cube. See the [FAQ](docs/faq.md).
+
+> **Deutsch:** UHD-Blu-rays live vom Laufwerk am NAS in Kodi abspielen, ohne vorher zu rippen –
+> mit Disc-Menü (BD-J) und Dolby Vision, z. B. auf dem Fire TV Cube. Docker-Container fürs NAS +
+> Kodi-Add-on. Anleitung: [docs/install.md](docs/install.md).
 
 ```
  ┌──────────── NAS ─────────────────────────────┐            ┌──── TV box ────┐
@@ -92,9 +104,20 @@ Handy for a keymap: `RunScript(service.discstream,eject)`, `RunScript(service.di
 `RunScript(service.discstream,info)` (buffer and bitrates). An example keymap is in
 [kodi-config/](kodi-config/).
 
+## Why this exists
+
+MakeMKV used to have a streaming server that served a disc over the network; it was removed in
+1.14 (2018), and since then the forum answer to "can I stream my UHD drive to my TV box" has mostly
+been "not really - rip it first". VLC/Kodi with `libmmbd` play a disc only from a drive in the
+same device. discstream closes that gap: the drive sits in the NAS, any Kodi in the LAN plays the
+disc, menus included. It took a lot of trial and error to get there (drive seeking during BD-J
+menu start-up, drive speed, Dolby Vision profile 7 flicker, Java menus on Android); the result is
+here so the next person does not have to start from zero.
+
 ## How it works
 
-[docs/how-it-works.md](docs/how-it-works.md) - the short version: the container mounts the disc,
+[docs/how-it-works.md](docs/how-it-works.md), questions: [docs/faq.md](docs/faq.md), for AI
+assistants: [llms.txt](llms.txt). The short version: the container mounts the disc,
 opens it with MakeMKV's `libmmbd` and offers the disc's file tree through a FUSE filesystem over
 Samba. Every read from Kodi is served from the cache; a missing piece is read from the disc and
 decrypted on the spot. While a stream plays, a background reader keeps the buffer filled. While a
