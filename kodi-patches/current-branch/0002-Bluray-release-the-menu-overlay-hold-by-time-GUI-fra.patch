@@ -1,0 +1,106 @@
+From 1e7bd843a7f297ebd3ba891ba6305f7ed1d42980 Mon Sep 17 00:00:00 2001
+From: subsgisms <subsgisms@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 14:27:56 +0100
+Subject: [PATCH 2/2] Bluray: release the menu overlay hold by time; GUI frame
+ clock = real clock
+
+IsInMenu(): the 500 ms hold for a blanked menu plane was only released by a
+later OverlayFlush(). BD-J discs (e.g. The Thing) blank their plane once
+when the feature starts and never flush again, so the player stayed 'in a
+menu' for the whole film and OK went to an invisible menu instead of the
+OSD. Release the hold by time in IsInMenu() as well, and log menu
+visible/hidden transitions at INFO.
+
+CTimeUtils::UpdateFrameTime(): the frame clock advanced in steps of
+int(1000 / fps) ms (16 instead of 16.68 at 59.94 Hz) and caught up with a
+double step every ~24 frames, so scrolling lists jerked ~2.5 times per
+second. Use the real clock instead.
+---
+ .../DVDInputStreams/DVDInputStreamBluray.cpp  | 23 ++++++++++++++++++-
+ xbmc/utils/TimeUtils.cpp                      | 15 +++++-------
+ 2 files changed, 28 insertions(+), 10 deletions(-)
+
+diff --git a/xbmc/cores/VideoPlayer/DVDInputStreams/DVDInputStreamBluray.cpp b/xbmc/cores/VideoPlayer/DVDInputStreams/DVDInputStreamBluray.cpp
+index 2f43db3..a9675c9 100644
+--- a/xbmc/cores/VideoPlayer/DVDInputStreams/DVDInputStreamBluray.cpp
++++ b/xbmc/cores/VideoPlayer/DVDInputStreams/DVDInputStreamBluray.cpp
+@@ -1076,6 +1076,13 @@ void CDVDInputStreamBluray::OverlayClear(SPlane& plane, int x, int y, int w, int
+ #endif
+ }
+ 
++namespace
++{
++// A visible menu that has gone blank is held this long (animated menus empty their plane between
++// frames). also evaluated in IsInMenu(), see there.
++constexpr auto MENU_GONE_AFTER = std::chrono::milliseconds(500);
++} // namespace
++
+ void CDVDInputStreamBluray::OverlayFlush(int64_t pts)
+ {
+ #if(BD_OVERLAY_INTERFACE_VERSION >= 2)
+@@ -1101,7 +1108,7 @@ void CDVDInputStreamBluray::OverlayFlush(int64_t pts)
+   // menu the instant a pixel is opaque; let a menu that has gone blank hold for MENU_GONE_AFTER,
+   // because animated menus empty their plane between frames and would otherwise flicker
+   // dozens of times a second - which flaps the keymap window and the seek guard.
+-  constexpr auto MENU_GONE_AFTER = std::chrono::milliseconds(500);
++  const bool wasVisible = m_hasOverlay;
+   if (AnythingVisible())
+   {
+     m_hasOverlay = true;
+@@ -1115,6 +1122,8 @@ void CDVDInputStreamBluray::OverlayFlush(int64_t pts)
+     else if (now - m_menuGoneAt >= MENU_GONE_AFTER)
+       m_hasOverlay = false;
+   }
++  if (m_hasOverlay != wasVisible)
++    CLog::Log(LOGINFO, "CDVDInputStreamBluray - disc menu {}", m_hasOverlay ? "visible" : "hidden");
+ #endif
+ }
+ 
+@@ -1708,6 +1717,18 @@ bool CDVDInputStreamBluray::IsInMenu()
+   // OverlayFlush()/OverlayClose() via AnythingVisible(). m_menu (libbluray's BD_EVENT_MENU) is
+   // deliberately NOT consulted: some discs fire it once when the title loads and never clear
+   // it, which pins the player "in a menu" for the whole feature and disables seeking.
++  //
++  // the hold above was only released by a *later* OverlayFlush(). BD-J discs
++  // (e.g. The Thing) blank their plane once when the feature starts and then never flush again, so
++  // the flag stayed "in a menu" for the whole film: OK went to an invisible menu instead of the OSD.
++  // Release the hold by time here as well.
++  if (m_hasOverlay && m_menuGoneAt != std::chrono::steady_clock::time_point{} &&
++      std::chrono::steady_clock::now() - m_menuGoneAt >= MENU_GONE_AFTER)
++  {
++    m_hasOverlay = false;
++    m_menuGoneAt = {};
++    CLog::Log(LOGINFO, "CDVDInputStreamBluray - disc menu hidden (plane stayed blank)");
++  }
+   return m_hasOverlay;
+ }
+ 
+diff --git a/xbmc/utils/TimeUtils.cpp b/xbmc/utils/TimeUtils.cpp
+index fb89174..98e2b62 100644
+--- a/xbmc/utils/TimeUtils.cpp
++++ b/xbmc/utils/TimeUtils.cpp
+@@ -73,15 +73,12 @@ void CTimeUtils::UpdateFrameTime(bool flip)
+   auto now = std::chrono::steady_clock::now();
+   auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(now - startTime);
+ 
+-  unsigned int currentTime = duration.count();
+-  unsigned int last = frameTime;
+-  while (frameTime < currentTime)
+-  {
+-    frameTime += (unsigned int)(1000 / CServiceBroker::GetWinSystem()->GetGfxContext().GetFPS());
+-    // observe wrap around
+-    if (frameTime < last)
+-      break;
+-  }
++  // the frame clock is the real clock (ms). Stepping by int(1000 / fps)
++  // (16 ms at 59.94 Hz instead of 16.68) made the GUI clock fall behind and catch up with a double
++  // step every ~24 frames - scrolling rows jerked ~2.5x per second. Was a binary patch before
++  // (service.d/kodi_patch.sh), now in source.
++  (void)flip;
++  frameTime = static_cast<unsigned int>(duration.count());
+ }
+ 
+ unsigned int CTimeUtils::GetFrameTime()
+-- 
+2.43.0
+

@@ -1,7 +1,9 @@
 # Building the patched Kodi for Android
 
-You only need this for disc menus with BD-J and for the Dolby Vision fixes. For "main movie only"
-any Kodi works.
+**You probably don't need this.** For "main movie only" any Kodi works. This page is for BD-J
+disc menus on Android and for the Dolby Vision / menu fixes listed in
+[../kodi-patches/README.md](../kodi-patches/README.md). First check whether a current release of
+fandangos' build already contains them (they were offered upstream as pull requests).
 
 ## Option A: fandangos' release as it is
 
@@ -12,15 +14,16 @@ you may see DV flicker on some profile 7 discs and slow menus.
 
 ## Option B: rebuild with the patches
 
-The patches apply to the source of that release (Kodi 22 Beta 1, git 2026-08-31). They were
-written for and tested on exactly that source; on newer sources they may need adjusting.
+Current source (rebased patches, `git am` keeps the commit messages):
 
 ```sh
-git clone https://github.com/fandangos/Kodi-HDR-Edition kodi && cd kodi
-git checkout <the commit of android-bluray-menu-2026-v4>
-git apply ../discstream/kodi-patches/0001-dovi-p7-rpu-pairing-and-carry-forward.patch
-git apply ../discstream/kodi-patches/0002-bdj-menu-state-and-gui-frame-clock.patch
+git clone -b android-bluray-disc-menus https://github.com/fandangos/Kodi-HDR-Edition kodi && cd kodi
+git am ../discstream/kodi-patches/current-branch/*.patch
 ```
+
+Only the Dolby Vision fix? Apply just the first file. The tested originals for the
+`android-bluray-menu-2026-v4` source are `kodi-patches/0001-*.patch` and `0002-*.patch`
+(`git apply`); on newer sources they need `patch -p1 -F3`.
 
 Build with the Android build container in the source tree (`tools/docker/android-builder`, see
 its README). For a Fire TV Cube 3 (32-bit userspace) use `armeabi-v7a`:

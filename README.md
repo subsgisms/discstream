@@ -13,9 +13,6 @@ replacement for MakeMKV's removed streaming server (UPnP) · watch while ripping
 network mount of a Blu-ray drive · Blu-ray menus (BD-J) in Kodi on Android · Dolby Vision
 profile 7 on Fire TV Cube. See the [FAQ](docs/faq.md).
 
-> **Deutsch:** UHD-Blu-rays live vom Laufwerk am NAS in Kodi abspielen, ohne vorher zu rippen –
-> mit Disc-Menü (BD-J) und Dolby Vision, z. B. auf dem Fire TV Cube. Docker-Container fürs NAS +
-> Kodi-Add-on. Anleitung: [docs/install.md](docs/install.md).
 
 ```
  ┌──────────── NAS ─────────────────────────────┐            ┌──── TV box ────┐
