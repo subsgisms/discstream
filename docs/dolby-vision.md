@@ -50,11 +50,18 @@ a stock Fire TV with a sideloaded APK.
 | Discs → Cache menu assets | **On**, limit 30 | faster menus over the network |
 | Audio → Passthrough | your choice (tested: **off**, Kodi decodes, 8 channels PCM) | |
 
-**Decoder filter** - important for DV discs with BD-J menus: allow the Dolby Vision decoder for
-"stills". BD-J menus flag their video as stills; with the default rule Kodi refuses the DV
-hardware decoder for the menu, falls back to software decoding and the app dies. Merge
-[../kodi-config/decoderfilter-firetv-cube3.xml](../kodi-config/decoderfilter-firetv-cube3.xml)
-into `userdata/decoderfilter.xml` (Kodi creates the file after the first playback).
+**Decoder filter** - important for disc menus: allow the hardware decoders for "stills".
+Blu-ray menus flag their video as stills; with the default rule (`stills-allowed` = false) Kodi
+refuses the hardware decoder for the menu video and falls back to software decoding:
+
+- Dolby Vision / HEVC menus (UHD discs): the app dies.
+- H.264 menus (most 1080p Blu-rays): the menu stays **black** but still reacts to OK.
+  The debug log shows `CDVDVideoCodecAndroidMediaCodec::Open Failed to create Android MediaCodec`
+  after only the DV/HEVC decoders were tested.
+
+Merge [../kodi-config/decoderfilter-firetv-cube3.xml](../kodi-config/decoderfilter-firetv-cube3.xml)
+(DV, HEVC and AVC rules) into `userdata/decoderfilter.xml` (Kodi creates the file after the first
+playback) and restart Kodi.
 
 ## What to expect
 
