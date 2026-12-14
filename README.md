@@ -128,6 +128,8 @@ Dolby Vision). This packaged, generic version is new: it has automated tests and
 build, but has not yet run on many systems. One drive per container. Reports and pull requests are
 welcome.
 
+**About how this was made:** discstream (code, docs and the Kodi patches) was developed with the help of an AI assistant (Claude). It was not just generated and published: every part was checked by a human for function on real hardware - UHD Blu-rays with BD-J menus and Dolby Vision profile 7 on a Fire TV Cube 3 with an LG BU40N drive on a TrueNAS NAS, plus automated tests.
+
 ## Legal
 
 This software is a playback tool for discs you own. It contains no decryption keys and no MakeMKV
