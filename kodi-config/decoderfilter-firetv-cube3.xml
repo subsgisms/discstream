@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fire TV Cube (3rd gen, Amlogic): the two HEVC decoder rules from userdata/decoderfilter.xml.
+     Important: stills-allowed=true on the Dolby Vision decoder. BD-J menus flag their video as
+     "stills"; with the default (false) Kodi refuses the DV hardware decoder for a DV disc menu,
+     falls back to FFmpeg software decoding and the app dies. Merge these two <filter> entries
+     into your existing decoderfilter.xml (Kodi creates it after the first video playback). -->
+<decoderfilter>
+    <filter>
+        <name>OMX.amlogic.dolby-vision.dvhe.decoder</name>
+        <allowed>true</allowed>
+        <stills-allowed>true</stills-allowed>
+        <dvd-allowed>true</dvd-allowed>
+        <min-height>0</min-height>
+    </filter>
+    <filter>
+        <name>OMX.amlogic.hevc.decoder.awesome</name>
+        <allowed>true</allowed>
+        <stills-allowed>true</stills-allowed>
+        <dvd-allowed>true</dvd-allowed>
+        <min-height>0</min-height>
+    </filter>
+</decoderfilter>

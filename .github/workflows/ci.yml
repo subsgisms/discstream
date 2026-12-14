@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest -q server/tests kodi-addon/tests
+      - name: Kodi add-on zip
+        run: cd kodi-addon && zip -r ../service.discstream.zip service.discstream -x '*/__pycache__/*'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: service.discstream
+          path: service.discstream.zip

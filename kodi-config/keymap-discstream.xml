@@ -1,0 +1,38 @@
+<!-- Optional keymap for disc playback. Copy to userdata/keymaps/ and restart Kodi.
+     - OK selects in disc menus (incl. nested popups); hold OK to reach Kodi's own controls
+       on discs which never leave navigation mode.
+     - OK during the film opens Kodi's OSD without pausing.
+     - The menu key (three lines) opens the disc menu.
+     Fire TV remotes send OK as keyboard "select"; other remotes may send "return" / "enter". -->
+<keymap>
+  <VideoMenu>
+    <keyboard>
+      <return>Select</return>
+      <enter>Select</enter>
+      <select>Select</select>
+      <return mod="longpress">ActivateWindow(VideoOSD)</return>
+      <enter mod="longpress">ActivateWindow(VideoOSD)</enter>
+      <select mod="longpress">ActivateWindow(VideoOSD)</select>
+      <menu>ShowVideoMenu</menu>
+    </keyboard>
+    <remote>
+      <select>Select</select>
+      <menu>ShowVideoMenu</menu>
+    </remote>
+  </VideoMenu>
+  <FullscreenVideo>
+    <keyboard>
+      <return>ActivateWindow(VideoOSD)</return>
+      <enter>ActivateWindow(VideoOSD)</enter>
+      <select>ActivateWindow(VideoOSD)</select>
+      <menu>ShowVideoMenu</menu>
+      <!-- key "2": buffer / bitrate info from discstream -->
+      <two>RunScript(service.discstream,info)</two>
+    </keyboard>
+    <remote>
+      <select>ActivateWindow(VideoOSD)</select>
+      <menu>ShowVideoMenu</menu>
+      <two>RunScript(service.discstream,info)</two>
+    </remote>
+  </FullscreenVideo>
+</keymap>

@@ -1,0 +1,91 @@
+# Kodi Media Center language file
+# Addon Name: discstream
+# Addon id: service.discstream
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de_DE\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr "Allgemein"
+
+msgctxt "#30001"
+msgid "discstream server"
+msgstr "discstream-Server"
+
+msgctxt "#30002"
+msgid "Address of the discstream container, e.g. http://192.168.1.240:8197"
+msgstr "Adresse des discstream-Containers, z. B. http://192.168.1.240:8197"
+
+msgctxt "#30003"
+msgid "When a disc is inserted"
+msgstr "Wenn eine Disc eingelegt wird"
+
+msgctxt "#30004"
+msgid "Ask"
+msgstr "Fragen"
+
+msgctxt "#30005"
+msgid "Play right away"
+msgstr "Sofort abspielen"
+
+msgctxt "#30006"
+msgid "Only show a notification"
+msgstr "Nur Benachrichtigung zeigen"
+
+msgctxt "#30007"
+msgid "This Kodi can show Blu-ray menus"
+msgstr "Dieses Kodi kann Blu-ray-Menüs zeigen"
+
+msgctxt "#30008"
+msgid "Only with a Kodi build that supports Blu-ray menus incl. BD-J (Java). Standard Kodi plays the main movie only."
+msgstr "Nur mit einem Kodi-Build mit Blu-ray-Menüs inkl. BD-J (Java). Normales Kodi spielt nur den Hauptfilm."
+
+msgctxt "#30009"
+msgid "Choice closes after (seconds, 0 = never)"
+msgstr "Auswahl schließt nach (Sekunden, 0 = nie)"
+
+msgctxt "#30010"
+msgid "Disc menu: give up and play the main movie after (seconds)"
+msgstr "Disc-Menü: nach (Sekunden) aufgeben und Hauptfilm spielen"
+
+msgctxt "#30011"
+msgid "BD-J menus start a Java VM first, which can take a while."
+msgstr "BD-J-Menüs starten zuerst eine Java-VM, das kann dauern."
+
+msgctxt "#30100"
+msgid "Play with disc menu"
+msgstr "Mit Disc-Menü abspielen"
+
+msgctxt "#30101"
+msgid "Play main movie"
+msgstr "Hauptfilm abspielen"
+
+msgctxt "#30102"
+msgid "Do nothing"
+msgstr "Nichts tun"
+
+msgctxt "#30103"
+msgid "Disc inserted"
+msgstr "Disc eingelegt"
+
+msgctxt "#30104"
+msgid "Disc menu could not start - playing the main movie"
+msgstr "Disc-Menü startet nicht - Hauptfilm wird gespielt"
+
+msgctxt "#30105"
+msgid "discstream server not reachable"
+msgstr "discstream-Server nicht erreichbar"
+
+msgctxt "#30106"
+msgid "No disc in the drive"
+msgstr "Keine Disc im Laufwerk"
+
+msgctxt "#30107"
+msgid "Disc error"
+msgstr "Disc-Fehler"
+
+msgctxt "#30108"
+msgid "Eject disc"
+msgstr "Disc auswerfen"

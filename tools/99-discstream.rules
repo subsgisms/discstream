@@ -1,0 +1,15 @@
+# Optional udev rules for the NAS host (not the container), recommended for USB drives.
+#
+# A USB drive that resets (power save, cable, hub) can come back under a new name (sr0 -> sr1,
+# sg4 -> sg5). These rules give the drive two fixed names, /dev/discstream and /dev/discstream-sg,
+# and restart the container a few seconds after the drive (re)appears.
+#
+# 1. Replace "BD-RE_BU40N" / "BD-RE BU40N*" with your drive's model:
+#      udevadm info -q property -n /dev/sr0 | grep ID_MODEL=
+#      cat /sys/class/scsi_generic/sg*/device/model
+# 2. Copy to /etc/udev/rules.d/99-discstream.rules
+#    (TrueNAS SCALE resets /etc on updates: add the copy to a post-init script)
+# 3. udevadm control --reload && udevadm trigger
+# 4. In .env:  DS_DEVICE=/dev/discstream   DS_SG_DEVICE=/dev/discstream-sg
+ACTION=="add", SUBSYSTEM=="block", KERNEL=="sr[0-9]*", ENV{ID_MODEL}=="BD-RE_BU40N", SYMLINK+="discstream", RUN+="/usr/bin/systemd-run --on-active=8 /usr/bin/docker restart discstream"
+ACTION=="add", SUBSYSTEM=="scsi_generic", ATTRS{model}=="BD-RE BU40N*", SYMLINK+="discstream-sg"

@@ -1,0 +1,48 @@
+# discstream - play UHD Blu-rays live from a drive in your NAS in Kodi.
+# Copy .env.example to .env, fill it in, then:  docker compose up -d --build
+#
+# The container gets its own IP address in your LAN (macvlan), because it runs its own small
+# Samba server and your NAS usually already uses port 445. See docs/install.md for other options.
+services:
+  discstream:
+    build: ./server
+    image: discstream:latest
+    container_name: discstream
+    restart: unless-stopped
+    cap_add:
+      - SYS_ADMIN                     # mount the disc (udf) and the FUSE filesystem
+    security_opt:
+      - apparmor=unconfined
+    devices:
+      - /dev/fuse:/dev/fuse
+      - ${DS_DEVICE:-/dev/sr0}:/dev/sr0
+      - ${DS_SG_DEVICE:-/dev/sg0}:${DS_SG_DEVICE:-/dev/sg0}     # same drive, SCSI generic node (lsscsi -g)
+    volumes:
+      - ${DS_CACHE_DIR:-./cache}:/cache          # fast disk (SSD), sparse files, up to DS_CACHE_MAX_GB
+      - ${DS_CONFIG_DIR:-./config}:/config       # MakeMKV settings (key)
+    environment:
+      - TZ=${TZ:-Europe/Berlin}
+      - MAKEMKV_KEY=${MAKEMKV_KEY:-}
+      - DS_LIVE_HOST=${DS_IP}
+      - DS_READ_AHEAD_MB=${DS_READ_AHEAD_MB:-3000}
+      - DS_REFILL_LOW_MB=${DS_REFILL_LOW_MB:-800}
+      - DS_REFILL_HIGH_MB=${DS_REFILL_HIGH_MB:-2700}
+      - DS_QUIET=${DS_QUIET:-1}
+      - DS_SPEED_QUIET_X=${DS_SPEED_QUIET_X:-2}
+      - DS_SPEED_REFILL_X=${DS_SPEED_REFILL_X:-4}
+      - DS_DRIVE_MIN_X=${DS_DRIVE_MIN_X:-2}
+      - DS_CACHE_MAX_GB=${DS_CACHE_MAX_GB:-150}
+      - DS_MENU_HOLD_S=${DS_MENU_HOLD_S:-180}
+    networks:
+      lan:
+        ipv4_address: ${DS_IP}
+
+networks:
+  lan:
+    driver: macvlan
+    driver_opts:
+      parent: ${LAN_INTERFACE:-eth0}
+    ipam:
+      config:
+        - subnet: ${LAN_SUBNET:-192.168.1.0/24}
+          gateway: ${LAN_GATEWAY:-192.168.1.1}

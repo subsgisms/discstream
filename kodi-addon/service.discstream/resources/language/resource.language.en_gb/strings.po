@@ -1,0 +1,91 @@
+# Kodi Media Center language file
+# Addon Name: discstream
+# Addon id: service.discstream
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr ""
+
+msgctxt "#30001"
+msgid "discstream server"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Address of the discstream container, e.g. http://192.168.1.240:8197"
+msgstr ""
+
+msgctxt "#30003"
+msgid "When a disc is inserted"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Ask"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Play right away"
+msgstr ""
+
+msgctxt "#30006"
+msgid "Only show a notification"
+msgstr ""
+
+msgctxt "#30007"
+msgid "This Kodi can show Blu-ray menus"
+msgstr ""
+
+msgctxt "#30008"
+msgid "Only with a Kodi build that supports Blu-ray menus incl. BD-J (Java). Standard Kodi plays the main movie only."
+msgstr ""
+
+msgctxt "#30009"
+msgid "Choice closes after (seconds, 0 = never)"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Disc menu: give up and play the main movie after (seconds)"
+msgstr ""
+
+msgctxt "#30011"
+msgid "BD-J menus start a Java VM first, which can take a while."
+msgstr ""
+
+msgctxt "#30100"
+msgid "Play with disc menu"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Play main movie"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Do nothing"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Disc inserted"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Disc menu could not start - playing the main movie"
+msgstr ""
+
+msgctxt "#30105"
+msgid "discstream server not reachable"
+msgstr ""
+
+msgctxt "#30106"
+msgid "No disc in the drive"
+msgstr ""
+
+msgctxt "#30107"
+msgid "Disc error"
+msgstr ""
+
+msgctxt "#30108"
+msgid "Eject disc"
+msgstr ""
